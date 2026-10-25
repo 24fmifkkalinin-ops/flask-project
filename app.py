@@ -5,6 +5,7 @@ app = Flask(__name__)
 app.secret_key = 'super-secret-key-for-pet-project'
 app.config['DATABASE'] = 'app.db'
 
+# Підключення до SQLite для поточного контексту застосунку.
 
 def get_db():
     if 'db' not in g:
