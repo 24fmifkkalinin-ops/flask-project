@@ -2,6 +2,9 @@ import sqlite3
 from flask import Flask, render_template, g
 
 app = Flask(__name__)
+
+# Секретний ключ використовується для підписування сесій Flask.
+
 app.secret_key = 'super-secret-key-for-pet-project'
 app.config['DATABASE'] = 'app.db'
 
