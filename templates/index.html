@@ -3,8 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <title>Головна сторінка</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-   <h1>Моя лабораторна робота з Git</h1>
+    <div class="container">
+        <h1>Мій пет проект на Flask!</h1>
+        <p><a href="/login">Увійти</a> | <a href="/register">Реєстрація</a></p>
+    </div>
 </body>
 </html>
