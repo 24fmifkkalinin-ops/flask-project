@@ -1,3 +1,5 @@
+from flask import request, redirect, url_for
+from werkzeug.security import generate_password_hash, check_password_hash
 import sqlite3
 from flask import Flask, render_template, g
 
@@ -41,8 +43,23 @@ def index():
     return render_template('index.html')
 
 
-@app.route('/register')
+@app.route('/register', methods=('GET', 'POST'))
 def register():
+    if request.method == 'POST':
+        username = request.form['username']
+        password = request.form['password']
+        if not username or not password:
+            return "Помилка: Необхідно ввести логін та пароль."
+        db = get_db()
+        try:
+            db.execute(
+                "INSERT INTO user (username, password_hash) VALUES (?, ?)",
+                (username, generate_password_hash(password)),
+            )
+            db.commit()
+        except db.IntegrityError:
+            return f"Ім'я користувача {username} вже зайняте."
+        return redirect(url_for('login'))
     return render_template('register.html')
 
 
