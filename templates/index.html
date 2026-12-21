@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<DOCTYPE html>
 <html lang="uk">
 <head>
     <meta charset="UTF-8">
@@ -8,7 +8,11 @@
 <body>
     <div class="container">
         <h1>Мій пет проект на Flask!</h1>
-        <p><a href="/login">Увійти</a> | <a href="/register">Реєстрація</a></p>
+      {% if g.user %}
+  <span>Привіт, {{ g.user['username'] }}</span> | <a href="{{ url_for('logout') }}">Вийти</a>
+{% else %}
+  <a href="{{ url_for('login') }}">Увійти</a> | <a href="{{ url_for('register') }}">Реєстрація</a>
+{% endif %}
     </div>
 </body>
 </html>
