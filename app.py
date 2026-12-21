@@ -1,7 +1,6 @@
-from flask import request, redirect, url_for
-from werkzeug.security import generate_password_hash, check_password_hash
 import sqlite3
-from flask import Flask, render_template, g
+from flask import Flask, render_template, g, request, redirect, url_for, session
+from werkzeug.security import generate_password_hash, check_password_hash
 
 app = Flask(__name__)
 
@@ -63,8 +62,23 @@ def register():
     return render_template('register.html')
 
 
-@app.route('/login')
+
+@app.route('/login', methods=('GET', 'POST'))
 def login():
+    if request.method == 'POST':
+        username = request.form['username']
+        password = request.form['password']
+        db = get_db()
+        user = db.execute(
+            'SELECT * FROM user WHERE username = ?', (username,)
+        ).fetchone()
+        if user is None:
+            return "Помилка: Невірне ім'я користувача."
+        if not check_password_hash(user['password_hash'], password):
+            return "Помилка: Невірний пароль."
+        session.clear()
+        session['user_id'] = user['id']
+        return redirect(url_for('index'))
     return render_template('login.html')
 
 
